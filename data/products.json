@@ -1,56 +1,50 @@
 {
-  "intro": "Three public products, each with its source code on GitHub so you can see exactly how it works. The status beside each one says where it really is.",
+  "intro": "Tools for real work, from a code reviewer that runs every day to products being built for other businesses. The status beside each one says where it really is.",
   "products": [
     {
-      "slug": "tune",
-      "name": "JS SPEC // TUNE",
-      "repo": "https://github.com/Jessplayz2021/js-spec-tune",
-      "motto": "Front grip. Rear problems.",
-      "kicker": "Tuning calculator · Web and local app",
-      "status": "live",
-      "statusLabel": "Live",
-      "statusNote": "Free to use online, nothing to install. Also runs as a local app on your own PC.",
-      "summary": "A tuning calculator for Forza-style racing games. Put in the car's numbers and get a full starting tune in the game's menu order, with a range to try and a one-line reason for every value.",
-      "description": "A tuning calculator for Forza-style racing games. Put in the car's numbers and it gives you a full starting tune in the game's menu order: tyres, gearing, alignment, anti-roll bars, springs, damping, aero, brakes and differential. Every value comes with a range to try and a one-line reason. There are three styles, Track feel buttons that fix what you felt on track, and a garage of saved builds you can copy out as text. The website keeps your builds in your own browser; the local edition keeps them in a file on your PC. These are starting points, not answers: the numbers come from well-known community rules of thumb, and you refine them on track.",
+      "slug": "idm",
+      "name": "JS SPEC // IDM",
+      "motto": "Every idea, somewhere it won’t get lost.",
+      "kicker": "Idea manager for teams · For businesses",
+      "status": "planning",
+      "statusLabel": "In planning",
+      "statusNote": "Being designed with small teams now. There’s nothing to buy or sign up for yet, and no prices until it’s ready.",
+      "summary": "A shared place for a team’s ideas and improvements. Anyone can suggest one, the team talks it through and votes, a manager approves it, and everyone can see it move from idea to done.",
+      "description": "IDM, the Idea Development Manager, is a shared place for a team’s ideas and improvements, made for ordinary businesses rather than software teams. Anyone in the team can put an idea in. Colleagues discuss it and can vote, the owner or a manager approves it, and it’s assigned and tracked through each stage until it’s done, with a record of who decided what and when. It uses plain words throughout, like idea, approved, in progress and done, and it needs no GitHub and no AI. A Developer edition for software teams, with optional links to their own code tools, is planned for later, once the standard edition has proven itself.",
       "facts": [
-        "Web and local editions",
-        "No account, no tracking",
-        "Plain Node.js, no dependencies",
-        "MIT licence"
+        "Made for non-developer teams",
+        "Ideas, votes and approvals",
+        "No GitHub or AI needed",
+        "Developer edition later"
       ],
       "links": [
         {
-          "label": "Use it at tune.jsspec.uk",
-          "href": "https://tune.jsspec.uk",
+          "label": "Tell me how your team works",
+          "href": "/contact/",
           "primary": true
-        },
-        {
-          "label": "Source on GitHub",
-          "href": "https://github.com/Jessplayz2021/js-spec-tune"
         }
       ]
     },
     {
-      "slug": "garage",
-      "name": "JS SPEC // GARAGE DRAFT",
-      "repo": "https://github.com/Jessplayz2021/js-spec-garage",
-      "motto": "Front grip. Rear problems.",
-      "kicker": "Car-building draft game · Local app",
-      "status": "local",
-      "statusLabel": "Local app",
-      "statusNote": "Version 1.1. Runs on your own PC with Node.js. It reads your runs from a JS SPEC lap-time board on the same PC, so for now it suits people who already keep one.",
-      "summary": "A car-building draft game played on your own Matsumi Climb lap times. Build to a class, lock in, and a model fitted on your real runs predicts your time. Then go and set it for real.",
-      "description": "A car-building draft game played on your own Forza Matsumi Climb lap times. Re-spec one of your real builds to a new class, or build a car from stock towards a class cap, with real part costs, a budget and a PI target. When you lock in, a model fitted on your own runs predicts your time and where it would land on your board, with a band you can trace. Then you go and set it for real and see if you beat the call. Each build gets a starting tune from JS SPEC // TUNE's maths, and logging the real time scores the draft. It needs only plain Node.js, and your data stays on your PC.",
+      "slug": "support",
+      "name": "JS SPEC // SUPPORT",
+      "motto": "Every request answered. Nothing lost.",
+      "kicker": "Help desk · For small businesses",
+      "status": "soon",
+      "statusLabel": "Coming soon",
+      "statusNote": "Being built and tested on JS SPEC’s own customer work first. It isn’t available to other businesses yet.",
+      "summary": "A help desk for freelancers, agencies and small businesses. Every customer request becomes a ticket with a reference, a clear priority and a reply deadline, so nothing slips through.",
+      "description": "SUPPORT turns customer requests into tickets you can’t lose. Each one gets a reference, the customer it belongs to, a suggested priority with the reason in plain words, and the time your first reply is due. It keeps track of monthly maintenance allowances, has a holiday mode for when you’re away, and records every change. A customer portal will let the people you look after see how their requests are going and reply, while you stay in charge of what they see. It’s being proven on JS SPEC’s own customer work first. The version for other businesses will let each one set its own plans, hours and branding.",
       "facts": [
-        "Runs on your own PC",
-        "Daily and free drafts",
-        "Plain Node.js, no dependencies",
-        "MIT licence"
+        "Tickets with reply deadlines",
+        "Maintenance allowances",
+        "Holiday mode",
+        "Customer portal planned"
       ],
       "links": [
         {
-          "label": "Source and set-up on GitHub",
-          "href": "https://github.com/Jessplayz2021/js-spec-garage",
+          "label": "Ask about SUPPORT",
+          "href": "/contact/",
           "primary": true
         }
       ]
