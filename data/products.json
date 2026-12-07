@@ -1,0 +1,84 @@
+{
+  "intro": "Three public products, each with its source code on GitHub so you can see exactly how it works. The status beside each one says where it really is.",
+  "products": [
+    {
+      "slug": "tune",
+      "name": "JS SPEC // TUNE",
+      "repo": "https://github.com/Jessplayz2021/js-spec-tune",
+      "motto": "Front grip. Rear problems.",
+      "kicker": "Tuning calculator · Web and local app",
+      "status": "live",
+      "statusLabel": "Live",
+      "statusNote": "Free to use online, nothing to install. Also runs as a local app on your own PC.",
+      "summary": "A tuning calculator for Forza-style racing games. Put in the car's numbers and get a full starting tune in the game's menu order, with a range to try and a one-line reason for every value.",
+      "description": "A tuning calculator for Forza-style racing games. Put in the car's numbers and it gives you a full starting tune in the game's menu order: tyres, gearing, alignment, anti-roll bars, springs, damping, aero, brakes and differential. Every value comes with a range to try and a one-line reason. There are three styles, Track feel buttons that fix what you felt on track, and a garage of saved builds you can copy out as text. The website keeps your builds in your own browser; the local edition keeps them in a file on your PC. These are starting points, not answers: the numbers come from well-known community rules of thumb, and you refine them on track.",
+      "facts": [
+        "Web and local editions",
+        "No account, no tracking",
+        "Plain Node.js, no dependencies",
+        "MIT licence"
+      ],
+      "links": [
+        {
+          "label": "Use it at tune.jsspec.uk",
+          "href": "https://tune.jsspec.uk",
+          "primary": true
+        },
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/js-spec-tune"
+        }
+      ]
+    },
+    {
+      "slug": "garage",
+      "name": "JS SPEC // GARAGE DRAFT",
+      "repo": "https://github.com/Jessplayz2021/js-spec-garage",
+      "motto": "Front grip. Rear problems.",
+      "kicker": "Car-building draft game · Local app",
+      "status": "local",
+      "statusLabel": "Local app",
+      "statusNote": "Version 1.1. Runs on your own PC with Node.js. It reads your runs from a JS SPEC lap-time board on the same PC, so for now it suits people who already keep one.",
+      "summary": "A car-building draft game played on your own Matsumi Climb lap times. Build to a class, lock in, and a model fitted on your real runs predicts your time. Then go and set it for real.",
+      "description": "A car-building draft game played on your own Forza Matsumi Climb lap times. Re-spec one of your real builds to a new class, or build a car from stock towards a class cap, with real part costs, a budget and a PI target. When you lock in, a model fitted on your own runs predicts your time and where it would land on your board, with a band you can trace. Then you go and set it for real and see if you beat the call. Each build gets a starting tune from JS SPEC // TUNE's maths, and logging the real time scores the draft. It needs only plain Node.js, and your data stays on your PC.",
+      "facts": [
+        "Runs on your own PC",
+        "Daily and free drafts",
+        "Plain Node.js, no dependencies",
+        "MIT licence"
+      ],
+      "links": [
+        {
+          "label": "Source and set-up on GitHub",
+          "href": "https://github.com/Jessplayz2021/js-spec-garage",
+          "primary": true
+        }
+      ]
+    },
+    {
+      "slug": "strict-dad",
+      "name": "JS SPEC // STRICT DAD",
+      "repo": "https://github.com/Jessplayz2021/js-spec-strict-dad",
+      "motto": "The reviewer nobody gets past.",
+      "kicker": "Code review pipeline · GitHub Actions",
+      "status": "in-use",
+      "statusLabel": "In use",
+      "statusNote": "Checks every JS SPEC pull request today. It's built for JS SPEC's own repositories, not sold as a product.",
+      "summary": "The reviewer every JS SPEC change goes through: the tests, strict security checks on what the change adds, and an independent AI review whose verdict is signed so it can't be faked.",
+      "description": "The reviewer every JS SPEC pull request goes through before anything is merged. First the tests: every script is parsed, then the full test suite runs. Then strict security pattern checks on the lines the change adds, looking for things like leaked secrets, unsafe HTML, eval, shelling out and new dependencies. It fails closed, so a file it can't read is a failure, never a silent skip. Last, an independent AI code review runs on Jess's own PC, checks the first two results for itself, and signs the verdict with a key that exists only on that PC, so a status that merely looks green can't slip through. Plain Node.js with zero dependencies.",
+      "facts": [
+        "Tests, security, review",
+        "Fails closed",
+        "Signed verdicts",
+        "Plain Node.js, no dependencies"
+      ],
+      "links": [
+        {
+          "label": "Source on GitHub",
+          "href": "https://github.com/Jessplayz2021/js-spec-strict-dad",
+          "primary": true
+        }
+      ]
+    }
+  ]
+}

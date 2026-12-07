@@ -1,0 +1,13 @@
+{
+  "name": "js-spec-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "jsspec.uk - the JS SPEC company website. A static site built from data/*.json and served by GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/"
+  },
+  "license": "UNLICENSED"
+}
