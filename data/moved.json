@@ -1,0 +1,26 @@
+{
+  "note": "Addresses from Jess's old portfolio, which used to live at jsspec.uk and now lives at portfolio.jsspec.uk. Each entry in pages gets a small redirect page at the same path. Every path (pages, files and other forms of the same addresses) is also listed in 404.html. Both send a visitor to the same path on the portfolio, keeping any ?query and #hash.",
+  "host": "https://portfolio.jsspec.uk",
+  "pages": [
+    "/race.html",
+    "/sport.html",
+    "/support.html",
+    "/hub/",
+    "/radar/"
+  ],
+  "others": [
+    "/race",
+    "/sport",
+    "/support",
+    "/hub",
+    "/radar",
+    "/hub/index.html",
+    "/radar/index.html",
+    "/door.js",
+    "/leaderboard-data.js",
+    "/modes.css",
+    "/script.js",
+    "/style.css",
+    "/tools/Update-Leaderboard.ps1"
+  ]
+}
