@@ -8,9 +8,20 @@ function statusPill(product) {
   return html`<span class="status status-${product.status}"><span class="status-dot" aria-hidden="true"></span>${product.statusLabel}</span>`;
 }
 
+// A product link that leaves the site says so; one to a page on this site doesn't.
 function productLink(link, cls) {
+  if (link.href.startsWith('/')) return html`<a class="${cls}" href="${link.href}">${link.label} ${icon.arrow}</a>`;
   return outLink(link.href, link.label, cls);
 }
+
+// What each status label means. The products page shows only the ones in use.
+const STATUS_MEANING = {
+  live: 'Running on the web now, free to use.',
+  local: 'Finished and working, but you download it and run it on your own PC.',
+  'in-use': 'Running every day on JS SPEC’s own work. The code is public to read.',
+  soon: 'Being built and tested on JS SPEC’s own work first. Not available to other businesses yet.',
+  planning: 'Being designed, with real people asked what they need. Nothing to buy or sign up for yet.',
+};
 
 // ------------------------------------------------------------------ home
 
@@ -43,7 +54,7 @@ export function home(site, data) {
       <div><dt>Who</dt><dd>${site.owner}</dd></div>
       <div><dt>Where</dt><dd>Around Surrey, and remotely across the UK</dd></div>
       <div><dt>Builds</dt><dd>Websites, automation and bespoke software</dd></div>
-      <div><dt>Products</dt><dd>${data.products.length} public, source on GitHub</dd></div>
+      <div><dt>Products</dt><dd>${data.products.length}, each with an honest status</dd></div>
       <div><dt>Stack</dt><dd class="mono">JavaScript · Node.js · HTML · CSS · Python</dd></div>
     </dl>
     <p class="spec-card-foot">No cookies · No trackers · No analytics</p>
@@ -157,7 +168,7 @@ export function products(site, data) {
   const body = html`
 <section class="page-hero shell" aria-labelledby="page-title">
   <p class="eyeline">Products</p>
-  <h1 id="page-title" class="display display-sub">Built, tested,<br><span class="accent">and out in the open.</span></h1>
+  <h1 id="page-title" class="display display-sub">Built properly,<br><span class="accent">honest about status.</span></h1>
   <p class="lead">${data.intro}</p>
   <nav class="jump" aria-label="Products on this page">
     <ul role="list">${data.products.map((p) => html`<li><a href="#${p.slug}">${p.name}</a></li>`)}</ul>
@@ -171,11 +182,10 @@ export function products(site, data) {
   <div class="note-panel">
     <h2 id="status-title">What the status labels mean</h2>
     <dl class="status-key">
-      <div><dt>${statusPill({ status: 'live', statusLabel: 'Live' })}</dt><dd>Running on the web now, free to use.</dd></div>
-      <div><dt>${statusPill({ status: 'local', statusLabel: 'Local app' })}</dt><dd>Finished and working, but you download it and run it on your own PC.</dd></div>
-      <div><dt>${statusPill({ status: 'in-use', statusLabel: 'In use' })}</dt><dd>Running every day on JS SPEC’s own work. The code is public to read.</dd></div>
+${data.products.map((p) => html`
+      <div><dt>${statusPill(p)}</dt><dd>${STATUS_MEANING[p.status]}</dd></div>`)}
     </dl>
-    <p>Found a problem in one of them? Open an issue on its GitHub page, or <a href="/contact/">get in touch</a>.</p>
+    <p>Interested in one that isn’t out yet, or found a problem? <a href="/contact/">Get in touch</a>.</p>
   </div>
 </section>`;
 
@@ -184,7 +194,7 @@ export function products(site, data) {
     file: 'products/index.html',
     current: '/products/',
     title: 'Products',
-    description: 'JS SPEC’s public products: TUNE, a tuning calculator you can use online; GARAGE DRAFT, a car-building draft game; and STRICT DAD, the code reviewer. Honest status and source on GitHub.',
+    description: 'JS SPEC’s products: IDM, an idea manager for teams; SUPPORT, a help desk for small businesses; and STRICT DAD, the code reviewer. An honest status on each.',
     body,
   };
 }
@@ -228,8 +238,8 @@ export function about(site, data) {
   <ul class="part-grid" role="list">
     <li class="panel">
       <p class="kicker">Products</p>
-      <h3>Tools anyone can use or read</h3>
-      <p>${data.products.length} public products, each with an honest status and its source code on GitHub.</p>
+      <h3>Tools for real work</h3>
+      <p>${data.products.length} products, each with an honest status, including the ones still being built.</p>
       <a class="text-link" href="/products/">See the products ${icon.arrow}</a>
     </li>
     <li class="panel">
@@ -300,8 +310,8 @@ export function contact(site, data) {
   <section class="panel" aria-labelledby="bug-title">
     <p class="kicker">A bug</p>
     <h2 id="bug-title">Found a problem in a product?</h2>
-    <p>Open an issue on its GitHub page, so the fix is tracked in the open. You’ll need a free GitHub account; if you’d rather not, email me instead.</p>
-    <ul class="link-list" role="list">${data.products.map((p) => html`<li>${outLink(`${p.repo}/issues`, `${p.name} issues`, 'plain-link')}</li>`)}</ul>
+    <p>For a product with public code, open an issue on its GitHub page so the fix is tracked in the open. You’ll need a free GitHub account; if you’d rather not, or it’s anything else, email me instead.</p>
+    <ul class="link-list" role="list">${data.products.filter((p) => p.repo).map((p) => html`<li>${outLink(`${p.repo}/issues`, `${p.name} issues`, 'plain-link')}</li>`)}</ul>
   </section>
 </div>
 

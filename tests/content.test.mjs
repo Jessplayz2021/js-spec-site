@@ -1,4 +1,4 @@
-// What the site says: the three public products with honest status, nothing private, no claims.
+// What the site says: the three products with honest status, nothing private, no claims.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PAGES, allFiles, read, json, isFile, textOf, attrs } from './helpers.mjs';
@@ -10,15 +10,32 @@ test('CNAME is jsspec.uk, and .nojekyll is there', () => {
   assert.ok(isFile('.nojekyll'));
 });
 
-test('exactly the three public products, each with its real GitHub repo', () => {
-  assert.deepEqual(PRODUCTS.map((p) => p.slug), ['tune', 'garage', 'strict-dad']);
-  const repos = { tune: 'js-spec-tune', garage: 'js-spec-garage', 'strict-dad': 'js-spec-strict-dad' };
-  for (const p of PRODUCTS) {
-    assert.equal(p.repo, `https://github.com/Jessplayz2021/${repos[p.slug]}`);
-    assert.ok(p.links.some((l) => l.href === p.repo), `${p.slug} links to its repo`);
-    assert.ok(p.statusLabel && p.statusNote && p.description.length > 200, `${p.slug} has a status and a description`);
+test('exactly the three products: IDM and SUPPORT (private code), STRICT DAD (public repo)', () => {
+  assert.deepEqual(PRODUCTS.map((p) => p.slug), ['idm', 'support', 'strict-dad']);
+  for (const p of PRODUCTS) assert.ok(p.statusLabel && p.statusNote && p.description.length > 200, `${p.slug} has a status and a description`);
+  const sd = PRODUCTS[2];
+  assert.equal(sd.repo, 'https://github.com/Jessplayz2021/js-spec-strict-dad');
+  assert.ok(sd.links.some((l) => l.href === sd.repo), 'STRICT DAD links to its repo');
+  for (const p of PRODUCTS.slice(0, 2)) {
+    // Their code is private, so no repo and no GitHub link: the way in is the contact page.
+    assert.equal(p.repo, undefined, `${p.slug} has no public repo`);
+    assert.deepEqual(p.links.map((l) => l.href), ['/contact/'], `${p.slug} links only to the contact page`);
   }
-  assert.ok(PRODUCTS[0].links.some((l) => l.href === 'https://tune.jsspec.uk'), 'TUNE links to the live site');
+});
+
+test('honest status: IDM is in planning and SUPPORT is coming soon, neither on sale', () => {
+  const [idm, support] = PRODUCTS;
+  assert.deepEqual([idm.status, idm.statusLabel], ['planning', 'In planning']);
+  assert.deepEqual([support.status, support.statusLabel], ['soon', 'Coming soon']);
+  assert.match(idm.statusNote, /nothing to buy or sign up for yet/i);
+  assert.match(support.statusNote, /isn’t available to other businesses yet/);
+});
+
+test('IDM here is the customer edition: nothing from the personal one, and no prices', () => {
+  const idm = JSON.stringify(PRODUCTS[0]);
+  assert.doesNotMatch(idm, /\b(?:merge|tripwire|strict dad|agents?|loki|pull requests?|signed|council|backlog)\b/i);
+  assert.match(PRODUCTS[0].description, /needs no GitHub and no AI/);
+  for (const p of PRODUCTS) assert.doesNotMatch(JSON.stringify(p), /£|\$\d|per month|\/month|subscription/i, `${p.slug} quotes no price`);
 });
 
 test('the products page shows each product with its status and links', () => {
@@ -33,8 +50,9 @@ test('the products page shows each product with its status and links', () => {
 
 // Private tools are never named on the public site. Matched as whole words, case-sensitive, so
 // lower-case old addresses like /hub/ (kept working for old bookmarks) don't count.
-const PRIVATE = /\b(?:Hub|HUB|IDM|Idm|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|SUPPORT|Forge|FORGE|Matsumi Hub|Loki)\b|sf-radar|sf radar/i;
-const PRIVATE_CASED = /\b(?:Hub|HUB|IDM|Idm|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|SUPPORT|Forge|FORGE|Loki)\b/;
+// IDM and SUPPORT are products now (the customer editions), so they're allowed.
+const PRIVATE = /\b(?:Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Matsumi Hub|Loki)\b|sf-radar|sf radar/i;
+const PRIVATE_CASED = /\b(?:Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Loki)\b/;
 
 for (const file of [...PAGES, 'data/products.json', 'data/site.json', 'src/pages.mjs', 'src/layout.mjs']) {
   test(`${file}: no private tool names`, () => {
@@ -46,7 +64,7 @@ for (const file of [...PAGES, 'data/products.json', 'data/site.json', 'src/pages
 
 test('the private-name check really catches names', () => {
   assert.ok(PRIVATE.test('the Hub app'));
-  assert.ok(PRIVATE_CASED.test('IDM merges it'));
+  assert.ok(PRIVATE_CASED.test('Council decides it'));
   assert.ok(!PRIVATE_CASED.test('see https://portfolio.jsspec.uk/hub/ or GitHub'));
 });
 

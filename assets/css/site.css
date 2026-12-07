@@ -415,6 +415,10 @@ main:focus { outline: none; }
 .status-local .status-dot { background: var(--local-dot); }
 .status-in-use { color: var(--in-use); }
 .status-in-use .status-dot { background: var(--in-use-dot); }
+.status-soon { color: var(--local); }
+.status-soon .status-dot { background: var(--local-dot); }
+.status-planning { color: var(--muted); }
+.status-planning .status-dot { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
 
 /* Home: product cards */
 .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }

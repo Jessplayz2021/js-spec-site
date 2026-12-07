@@ -86,9 +86,9 @@ for (const file of PAGES) {
       assert.match(href, /^(?:https:\/\/|mailto:jsspec\.contact@gmail\.com$)/, href);
       if (href.startsWith('https://')) {
         const host = new URL(href).host;
-        assert.ok(['jsspec.uk', 'portfolio.jsspec.uk', 'services.jsspec.uk', 'tune.jsspec.uk', 'github.com', 'docs.github.com', 'ico.org.uk'].includes(host), `unexpected host ${host}`);
+        assert.ok(['jsspec.uk', 'portfolio.jsspec.uk', 'services.jsspec.uk', 'github.com', 'docs.github.com', 'ico.org.uk'].includes(host), `unexpected host ${host}`);
       }
-      if (href.startsWith('https://github.com/')) assert.match(href, /^https:\/\/github\.com\/Jessplayz2021(?:\/(?:js-spec-tune|js-spec-garage|js-spec-strict-dad|js-spec-site)(?:\/issues)?)?$/, href);
+      if (href.startsWith('https://github.com/')) assert.match(href, /^https:\/\/github\.com\/Jessplayz2021(?:\/(?:js-spec-strict-dad|js-spec-site)(?:\/issues)?)?$/, href);
     }
   });
 
