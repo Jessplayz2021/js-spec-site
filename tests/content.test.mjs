@@ -10,8 +10,8 @@ test('CNAME is jsspec.uk, and .nojekyll is there', () => {
   assert.ok(isFile('.nojekyll'));
 });
 
-test('exactly the three products: IDM and SUPPORT (private code), STRICT DAD (public repo)', () => {
-  assert.deepEqual(PRODUCTS.map((p) => p.slug), ['idm', 'support', 'strict-dad']);
+test('exactly the three products: IDEA BOARD and SUPPORT (private code), STRICT DAD (public repo)', () => {
+  assert.deepEqual(PRODUCTS.map((p) => p.slug), ['idea-board', 'support', 'strict-dad']);
   for (const p of PRODUCTS) assert.ok(p.statusLabel && p.statusNote && p.description.length > 200, `${p.slug} has a status and a description`);
   const sd = PRODUCTS[2];
   assert.equal(sd.repo, 'https://github.com/Jessplayz2021/js-spec-strict-dad');
@@ -23,17 +23,18 @@ test('exactly the three products: IDM and SUPPORT (private code), STRICT DAD (pu
   }
 });
 
-test('honest status: IDM is in planning and SUPPORT is coming soon, neither on sale', () => {
-  const [idm, support] = PRODUCTS;
-  assert.deepEqual([idm.status, idm.statusLabel], ['planning', 'In planning']);
+test('honest status: IDEA BOARD is in planning and SUPPORT is coming soon, neither on sale', () => {
+  const [board, support] = PRODUCTS;
+  assert.deepEqual([board.status, board.statusLabel], ['planning', 'In planning']);
   assert.deepEqual([support.status, support.statusLabel], ['soon', 'Coming soon']);
-  assert.match(idm.statusNote, /nothing to buy or sign up for yet/i);
+  assert.match(board.statusNote, /nothing to buy or sign up for yet/i);
   assert.match(support.statusNote, /isn’t available to other businesses yet/);
 });
 
-test('IDM here is the customer edition: nothing from the personal one, and no prices', () => {
-  const idm = JSON.stringify(PRODUCTS[0]);
-  assert.doesNotMatch(idm, /\b(?:merge|tripwire|strict dad|agents?|loki|pull requests?|signed|council|backlog)\b/i);
+test('IDEA BOARD is the customer product: its name, nothing from the personal IDM, and no prices', () => {
+  assert.equal(PRODUCTS[0].name, 'JS SPEC // IDEA BOARD');
+  const board = JSON.stringify(PRODUCTS[0]);
+  assert.doesNotMatch(board, /\b(?:merge|tripwire|strict dad|agents?|loki|pull requests?|signed|council|backlog)\b/i);
   assert.match(PRODUCTS[0].description, /needs no GitHub and no AI/);
   for (const p of PRODUCTS) assert.doesNotMatch(JSON.stringify(p), /£|\$\d|per month|\/month|subscription/i, `${p.slug} quotes no price`);
 });
@@ -50,9 +51,10 @@ test('the products page shows each product with its status and links', () => {
 
 // Private tools are never named on the public site. Matched as whole words, case-sensitive, so
 // lower-case old addresses like /hub/ (kept working for old bookmarks) don't count.
-// IDM and SUPPORT are products now (the customer editions), so they're allowed.
-const PRIVATE = /\b(?:Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Matsumi Hub|Loki)\b|sf-radar|sf radar/i;
-const PRIVATE_CASED = /\b(?:Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Loki)\b/;
+// SUPPORT is a product now, so it's allowed. IDM is not: customers only ever see IDEA BOARD,
+// and IDM means Jess's personal tool, which stays private.
+const PRIVATE = /\b(?:IDM|Idea Development Manager|Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Matsumi Hub|Loki)\b|sf-radar|sf radar/i;
+const PRIVATE_CASED = /\b(?:IDM|Idea Development Manager|Hub|HUB|Radar|RADAR|Council|COUNCIL|Nexus|NEXUS|Quotes|QUOTES|ABC|Forge|FORGE|Loki)\b/;
 
 for (const file of [...PAGES, 'data/products.json', 'data/site.json', 'src/pages.mjs', 'src/layout.mjs']) {
   test(`${file}: no private tool names`, () => {
@@ -65,6 +67,9 @@ for (const file of [...PAGES, 'data/products.json', 'data/site.json', 'src/pages
 test('the private-name check really catches names', () => {
   assert.ok(PRIVATE.test('the Hub app'));
   assert.ok(PRIVATE_CASED.test('Council decides it'));
+  assert.ok(PRIVATE_CASED.test('try JS SPEC // IDM'));
+  assert.ok(PRIVATE_CASED.test('the Idea Development Manager'));
+  assert.ok(!PRIVATE_CASED.test('JS SPEC // IDEA BOARD'));
   assert.ok(!PRIVATE_CASED.test('see https://portfolio.jsspec.uk/hub/ or GitHub'));
 });
 
