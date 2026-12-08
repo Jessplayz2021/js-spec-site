@@ -2,15 +2,15 @@
   "intro": "Tools for real work, from a code reviewer that runs every day to products being built for other businesses. The status beside each one says where it really is.",
   "products": [
     {
-      "slug": "idm",
-      "name": "JS SPEC // IDM",
+      "slug": "idea-board",
+      "name": "JS SPEC // IDEA BOARD",
       "motto": "Every idea, somewhere it won’t get lost.",
       "kicker": "Idea manager for teams · For businesses",
       "status": "planning",
       "statusLabel": "In planning",
       "statusNote": "Being designed with small teams now. There’s nothing to buy or sign up for yet, and no prices until it’s ready.",
       "summary": "A shared place for a team’s ideas and improvements. Anyone can suggest one, the team talks it through and votes, a manager approves it, and everyone can see it move from idea to done.",
-      "description": "IDM, the Idea Development Manager, is a shared place for a team’s ideas and improvements, made for ordinary businesses rather than software teams. Anyone in the team can put an idea in. Colleagues discuss it and can vote, the owner or a manager approves it, and it’s assigned and tracked through each stage until it’s done, with a record of who decided what and when. It uses plain words throughout, like idea, approved, in progress and done, and it needs no GitHub and no AI. A Developer edition for software teams, with optional links to their own code tools, is planned for later, once the standard edition has proven itself.",
+      "description": "Idea Board is a shared place for a team’s ideas and improvements, made for ordinary businesses rather than software teams. Anyone in the team can put an idea in. Colleagues discuss it and can vote, the owner or a manager approves it, and it’s assigned and tracked through each stage until it’s done, with a record of who decided what and when. It uses plain words throughout, like idea, approved, in progress and done, and it needs no GitHub and no AI. A Developer edition for software teams, with optional links to their own code tools, is planned for later, once the standard edition has proven itself.",
       "facts": [
         "Made for non-developer teams",
         "Ideas, votes and approvals",

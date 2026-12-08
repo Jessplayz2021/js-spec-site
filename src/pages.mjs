@@ -194,7 +194,7 @@ ${data.products.map((p) => html`
     file: 'products/index.html',
     current: '/products/',
     title: 'Products',
-    description: 'JS SPEC’s products: IDM, an idea manager for teams; SUPPORT, a help desk for small businesses; and STRICT DAD, the code reviewer. An honest status on each.',
+    description: 'JS SPEC’s products: IDEA BOARD, an idea manager for teams; SUPPORT, a help desk for small businesses; and STRICT DAD, the code reviewer. An honest status on each.',
     body,
   };
 }

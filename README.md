@@ -14,7 +14,7 @@ JavaScript and follows the visitor's light or dark setting.
 | Path | What it is |
 | --- | --- |
 | `/` | Home: what JS SPEC is, the products, the services in brief, the portfolio link, contact |
-| `/products/` | IDM (the customer edition, in planning), SUPPORT (coming soon) and STRICT DAD (in use), each with an honest status |
+| `/products/` | IDEA BOARD (an idea manager for teams, in planning), SUPPORT (coming soon) and STRICT DAD (in use), each with an honest status |
 | `/about/`, `/contact/`, `/privacy/` | About, contact (email and the Services enquiry form) and privacy |
 | `404.html` | Not found. It also forwards old portfolio addresses (below) |
 | `race.html`, `sport.html`, `support.html`, `hub/`, `radar/` | Small redirect pages for old portfolio addresses |
